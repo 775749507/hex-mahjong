@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102b28">
+<title>海克斯麻将</title>
+<style>
+:root{color-scheme:dark;--bg:#102b28;--ink:#f7f3e8;--muted:#a8bcb5;--jade:#8de4b6;--rose:#f3a4ac;--line:#42615a;--panel:#183b35;--gold:#e9c989}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#224a3f 0,transparent 48%),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;min-height:100vh;-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.45}main{max-width:850px;margin:auto;padding:24px 16px 120px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:53px;border:1px solid #e9dfbe;border-bottom:5px solid #bba779;border-radius:8px;background:#f5edd8;display:grid;place-items:center;color:#136645;font:bold 29px serif;box-shadow:0 4px 14px #0003;transform:rotate(-7deg)}h1{font-size:23px;margin:0;letter-spacing:2px}.sub{font-size:11px;letter-spacing:2px;color:var(--muted);margin:4px 0 0}.ghost{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:9px 12px;font-size:13px;white-space:nowrap}.heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:20px}.round{color:var(--gold);font-size:13px;letter-spacing:1px;font-weight:650}.heading h2{font-size:29px;margin:5px 0 4px;letter-spacing:-1px}.heading p{font-size:13px;color:var(--muted);margin:0;line-height:1.6}.counter{font-size:14px;font-weight:650;color:var(--gold);white-space:nowrap}.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.group{min-width:0}.group-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.group-head h3{font-size:15px;margin:0;letter-spacing:.5px;display:flex;align-items:center;gap:8px}.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}.group-head span:last-child{font-size:12px;color:var(--muted)}.buff{--accent:var(--jade);--soft:#234a3b;--border:#416b56}.debuff{--accent:var(--rose);--soft:#48363b;--border:#715356}.cards{display:grid;gap:9px}.choice{background:linear-gradient(110deg,var(--soft),#1f3532);border:1px solid var(--border);color:var(--ink);border-radius:13px;min-height:104px;padding:15px;display:flex;text-align:left;gap:12px;width:100%;align-items:flex-start;transition:border-color .15s,background .15s,transform .15s;position:relative}.debuff .choice{background:linear-gradient(110deg,var(--soft),#303331)}.choice:active{transform:scale(.985)}.choice.selected{border:2px solid var(--accent);padding:14px;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent)}.radio{width:20px;height:20px;border:1.5px solid var(--accent);opacity:.7;border-radius:50%;flex:none;margin:2px 0 0;display:grid;place-items:center}.selected .radio{background:var(--accent);color:#132d28;opacity:1}.selected .radio:after{content:'✓';font-size:14px;font-weight:900}.choice-text{flex:1;min-width:0}.choice-title{font-size:17px;font-weight:750;margin-bottom:5px;color:var(--accent);line-height:1.3}.effect{font-size:14px;line-height:1.65;color:#e5e9df;overflow-wrap:anywhere}.bottom{position:fixed;bottom:0;left:0;right:0;padding:13px max(16px,env(safe-area-inset-left)) calc(13px + env(safe-area-inset-bottom));background:#102b28ee;backdrop-filter:blur(12px);border-top:1px solid var(--line);z-index:5}.bottom-inner{max-width:818px;margin:auto;display:flex;align-items:center;gap:12px}.status{flex:1;min-width:0;font-size:12px;line-height:1.5;color:var(--muted)}.status strong{display:block;color:var(--ink);font-size:14px;overflow-wrap:anywhere}.primary{border:0;border-radius:11px;background:#e9c989;color:#23352b;padding:14px 24px;font-size:15px;font-weight:800;min-height:48px;flex-shrink:0;box-shadow:0 3px 0 #907649}.primary:active{transform:translateY(2px);box-shadow:0 1px 0 #907649}.active-view .choice{cursor:default;min-height:130px;align-items:center;padding:20px}.active-view .choice-title{font-size:23px}.active-view .radio{display:none}.active-view .choice:active{transform:none}.active-note{margin:20px 0;padding:15px;border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6}dialog{width:min(94vw,680px);max-height:88dvh;border:1px solid var(--line);border-radius:18px;background:#173830;color:var(--ink);padding:0;box-shadow:0 20px 70px #0008}dialog::backdrop{background:#061713ae;backdrop-filter:blur(3px)}.modal-head{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:17px 18px;background:#173830;border-bottom:1px solid var(--line);z-index:1}.modal-head h2{font-size:19px;margin:0}.modal-body{padding:4px 18px 20px}.library-section h3{font-size:14px;color:var(--accent);margin:20px 0 5px}.library-item{padding:12px 0;border-bottom:1px solid #ffffff14}.library-item strong{font-size:15px;color:var(--accent);display:block;margin-bottom:4px}.library-item p{margin:0;font-size:13px;line-height:1.6;color:#dce5dd}.hidden{display:none!important}@media(max-width:600px){main{padding-top:19px}.top{margin-bottom:23px}.groups{grid-template-columns:1fr;gap:24px}.heading h2{font-size:26px}.choice{min-height:0;padding:12px 13px;gap:10px}.choice.selected{padding:11px 12px}.choice-title{font-size:16px}.effect{font-size:13px}.bottom-inner{gap:8px}.primary{padding:13px 18px}.active-view .choice{min-height:115px}}
+.choice,.card-text{min-width:0}.choice.selected{box-shadow:0 0 0 3px rgba(141,228,182,.12)}.debuff .choice.selected{box-shadow:0 0 0 3px rgba(243,164,172,.12)}.bottom{padding:13px 16px; padding-bottom:calc(13px + env(safe-area-inset-bottom));background:#102b28;border-top:1px solid var(--line)}.library-overlay{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;z-index:20;background:rgba(6,23,19,.75);display:flex;align-items:center;justify-content:center;padding:12px}.library-panel{width:100%;max-width:680px;max-height:88vh;max-height:88dvh;overflow:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:18px;background:#173830;color:var(--ink);box-shadow:0 20px 70px #0008}.library-open{overflow:hidden}.ghost{min-height:42px}noscript{display:block;padding:16px;margin:16px 0;background:#48363b;border-radius:10px;line-height:1.6}.notice-error{margin:16px 0;padding:16px;background:#48363b;border-radius:10px;line-height:1.6}.heading>div:first-child{min-width:0}.choice-text,.status{overflow-wrap:break-word;word-break:break-word}@media(max-width:360px){main{padding-left:12px;padding-right:12px}.heading h2{font-size:23px}.counter{font-size:12px}.primary{padding:12px 13px}.bottom{padding-left:12px;padding-right:12px}.top{gap:6px}.brand{gap:9px}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<main>
+  <header class="top"><div class="brand"><div class="logo" aria-hidden="true">發</div><div><h1>海克斯麻将</h1><p class="sub">HEX MAHJONG</p></div></div><button class="ghost" id="libraryButton">牌库</button></header>
+  <section class="heading"><div><div class="round" id="roundLabel">第 1 局</div><h2 id="heading">选择你的海克斯</h2><p id="instruction">增益与减益各选一张，带入本局。</p></div><div class="counter" id="counter">0 / 2 已选</div></section>
+  <div class="groups" id="groups">
+    <section class="group buff"><div class="group-head"><h3><span class="dot"></span>增益海克斯</h3><span id="buffHint">三选一</span></div><div class="cards" id="buffCards" role="group" aria-label="增益海克斯"></div></section>
+    <section class="group debuff"><div class="group-head"><h3><span class="dot"></span>减益海克斯</h3><span id="debuffHint">三选一</span></div><div class="cards" id="debuffCards" role="group" aria-label="减益海克斯"></div></section>
+  </div>
+  <div class="active-note hidden" id="activeNote">本局海克斯已锁定。请按牌面规则进行线下麻将，结束后进入下一局。</div>
+</main>
+<div class="bottom"><div class="bottom-inner"><div class="status" aria-live="polite"><strong id="statusTitle">尚未选择</strong><span id="statusDetail">分别选择一张增益和减益</span></div><button class="primary" id="action" disabled>确认开局</button></div></div>
+<div class="library-overlay hidden" id="library" role="dialog" aria-modal="true" aria-labelledby="libraryTitle"><div class="library-panel"><div class="modal-head"><h2 id="libraryTitle">海克斯牌库</h2><button class="ghost" id="closeLibrary">关闭</button></div><div class="modal-body" id="libraryContent"></div></div></div>
+<noscript>当前打开方式不允许运行 JavaScript。请使用手机浏览器访问网站的 HTTPS 地址，而不是在聊天软件或文件管理器中预览 HTML。</noscript>
+<div id="startupError" class="notice-error hidden" role="alert">网页初始化失败。请用手机 Chrome、Safari 或其他更新版本的浏览器打开。</div>
+<script>
+'use strict';
+var BUFF = [
+ ['实话实说','指定一名玩家，询问其是否持有某一种牌，对方必须如实回答。本局限一次。'],
+ ['随机交易','本局每次轮到自己出牌前，可随机查看一名玩家的两张暗牌，任选其中一张与自己的一张暗牌交换。'],
+ ['不想要就换','本局每次摸到不想要的牌，可以将它放回牌墙尾部，再摸一张；第二张必须接受。'],
+ ['自摸加成','本局自摸所得娱乐积分乘以 1.5。'],
+ ['单吊翻倍','本局单吊胡牌所得娱乐积分翻倍。'],
+ ['三次重抽','本局有三次机会，把刚摸到的牌放到牌墙尾部，再摸一张。每次重抽后必须接受新牌。'],
+ ['黄局赢家','若本局黄局（流局），按你自摸三家结算娱乐积分。'],
+ ['逢七换牌','本局每当你摸到七万、七筒或七条，所有人同时与各自的对家随机交换两张暗牌（不足两张则不触发）。'],
+ ['少一门','本局允许缺任意一种花色胡牌，不受当地要求三门齐全的限制。'],
+ ['不许碰','本局你打出的牌被其他人碰牌时，你可以制止该次碰牌，不影响胡牌。'],
+ ['全员沉默','本局除本技能外，所有玩家的海克斯技能（含减益）均无效。'],
+ ['二条变赖子','本局摸到的二条可以作为赖子使用，仅限一张。'],
+ ['一万变赖子','本局摸到的一万可以作为赖子使用，仅限一张。'],
+ ['摸牌二选一','本局每次轮到你正常摸牌时，可从牌墙任意位置摸两张，选一张留下，另一张放回原位置。'],
+ ['全桌透明','本局除了你以外，其余玩家的手牌全部公开。'],
+ ['挖墙脚','随机抽取上家右手边的三张暗牌查看，可选一张与自己的一张暗牌交换。本局限一次。'],
+ ['三四互换','本局胡牌判定时，同花色的三可当四使用，四也可当三使用。'],
+ ['后悔药','打出一张牌后，若无人吃、碰、杠、胡，可以立即收回并重新出牌。本局限两次。'],
+ ['预知未来','摸牌前可查看牌墙接下来的三张牌，但不能改变顺序。本局限三次。'],
+ ['指鹿为马','单吊胡牌时，可胡同数字的任意花色数牌。例如单吊五万，也可以胡五筒或五条。'],
+ ['偷梁换柱','指定一名玩家，双方随机交换两张暗牌。本局限一次。'],
+ ['先人一步','起手额外获得两张牌，挑选两张弃置到牌墙尾部，再正常开始。'],
+ ['有借有还','选择其他玩家牌河中一张未被鸣牌的弃牌，与自己的一张暗牌交换。本局限一次。']
+];
+var DEBUFF = [
+ ['不许自摸','本局不能自摸胡牌，只能接炮。'],
+ ['碰碰到底','本局只能以碰碰胡（对对胡）胡牌。'],
+ ['毫无秘密','本局全程公开你的所有手牌。'],
+ ['有一就站','本局暗牌中只要有一万、一筒或一条，你就需要站着打牌；不便站立时可用娱乐积分替代。'],
+ ['站着打','本局全程站立打牌；不便站立时可用娱乐积分替代。'],
+ ['吃牌换座','本局每当有人吃牌，所有人顺时针交换座位，牌留在桌上。'],
+ ['碰牌换座','本局每当有人碰牌，所有人顺时针交换座位，牌留在桌上。'],
+ ['碰一下换三张','本局你碰牌时，与你碰牌的出牌者互相随机抽取对方三张暗牌并交换；不足三张则不触发。'],
+ ['数字密码','开局随机选定一组由 1–9 组成的11位数字串。本局胡牌需要凑齐这些数字对应的11张数牌（不限花色），另加3张任意牌。'],
+ ['五月禁令','本局所有玩家禁止打出五万、五筒和五条；无其他合法出牌时除外。'],
+ ['八号禁令','本局所有玩家禁止打出八万、八筒和八条；无其他合法出牌时除外。'],
+ ['半明牌','开局随机公开六张暗牌；公开牌打出后，随机公开另一张暗牌补足六张（不足六张则全部公开）。'],
+ ['左手限定','本局全程用左手操作麻将；换手时可选择扣1娱乐积分或做2次自愿深蹲。'],
+ ['逢九活动','本局有人打出九万、九筒或九条时，你可选择做9次扩胸运动或扣1娱乐积分。'],
+ ['冷面选手','本局不许笑；笑一次可选择扣1娱乐积分或做5次自愿深蹲。'],
+ ['横着打','本局所有手牌始终横着摆放。'],
+ ['单吊限定','本局只能以单吊方式胡牌。'],
+ ['手忙脚乱','本局每次轮到自己出牌时，只能思考5秒（朋友负责计时）。'],
+ ['三张钉子户','开局选择三张起手暗牌并固定，本局结束前不得主动打出、交换或用于吃碰杠；可以留在手中参与胡牌。']
+];
+var POOLS={buff:BUFF,debuff:DEBUFF}, KEY='hex-mahjong-state-v1', KINDS=['buff','debuff'];
+function $(id){return document.getElementById(id)}
+function setClass(el,name,on){if(on){el.classList.add(name)}else{el.classList.remove(name)}}
+function draw(pool){var ids=pool.map(function(_,i){return i});for(var i=ids.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=ids[i];ids[i]=ids[j];ids[j]=t}return ids.slice(0,3)}
+function fresh(round){return {round:round||1,phase:'choose',draw:{buff:draw(BUFF),debuff:draw(DEBUFF)},selected:{buff:null,debuff:null}}}
+function integer(n){return typeof n==='number'&&isFinite(n)&&Math.floor(n)===n}
+function valid(s){return s&&integer(s.round)&&s.round>=1&&(s.phase==='choose'||s.phase==='active')&&s.draw&&s.selected&&KINDS.every(function(k){var a=s.draw[k],x=s.selected[k];return Array.isArray(a)&&a.length===3&&a.every(function(i,n){return integer(i)&&i>=0&&i<POOLS[k].length&&a.indexOf(i)===n})&&(x===null?s.phase==='choose':a.indexOf(x)!==-1)})}
+function load(){try{var s=JSON.parse(window.localStorage.getItem(KEY));if(valid(s))return s}catch(e){}return fresh()}
+var state=load();
+function save(){try{window.localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function makeCard(kind,id,active){var data=POOLS[kind][id],b=document.createElement(active?'div':'button');b.className='choice';b.setAttribute('data-id',String(id));if(!active){b.type='button';b.addEventListener('click',function(){if(state.phase!=='choose')return;state.selected[kind]=state.selected[kind]===id?null:id;save();updateSelection()})}var radio=document.createElement('span');radio.className='radio';radio.setAttribute('aria-hidden','true');var box=document.createElement('div');box.className='choice-text';var title=document.createElement('div');title.className='choice-title';title.textContent=data[0];var effect=document.createElement('div');effect.className='effect';effect.textContent=data[1];box.appendChild(title);box.appendChild(effect);b.appendChild(radio);b.appendChild(box);return b}
+function updateSelection(){var active=state.phase==='active',names=[];KINDS.forEach(function(k){var selected=state.selected[k],cards=$(k+'Cards').children;if(selected!==null)names.push(POOLS[k][selected][0]);for(var i=0;i<cards.length;i++){var chosen=Number(cards[i].getAttribute('data-id'))===selected;setClass(cards[i],'selected',chosen);if(!active)cards[i].setAttribute('aria-pressed',String(chosen))}});$('counter').textContent=active?'已锁定':names.length+' / 2 已选';$('statusTitle').textContent=names.length?names.join(' · '):'尚未选择';$('statusDetail').textContent=active?'线下打完后点击下一局':names.length===2?'两张海克斯已选定':'分别选择一张增益和减益';$('action').disabled=!active&&names.length!==2;$('action').textContent=active?'下一局':'确认开局'}
+function render(){var active=state.phase==='active';$('roundLabel').textContent='第 '+state.round+' 局';$('heading').textContent=active?'本局海克斯':'选择你的海克斯';$('instruction').textContent=active?'本局规则已确定，祝你好运。':'增益与减益各选一张，带入本局。';setClass($('groups'),'active-view',active);setClass($('activeNote'),'hidden',!active);KINDS.forEach(function(k){$(k+'Hint').textContent=active?'已生效':'三选一';var container=$(k+'Cards');while(container.firstChild)container.removeChild(container.firstChild);(active?[state.selected[k]]:state.draw[k]).forEach(function(id){container.appendChild(makeCard(k,id,active))})});updateSelection()}
+function buildLibrary(){$('libraryTitle').textContent='海克斯牌库 · '+(BUFF.length+DEBUFF.length)+' 张';KINDS.forEach(function(k){var section=document.createElement('section');section.className='library-section '+k;var h=document.createElement('h3');h.textContent=(k==='buff'?'增益':'减益')+' · '+POOLS[k].length+' 张';section.appendChild(h);POOLS[k].forEach(function(data){var item=document.createElement('div');item.className='library-item';var title=document.createElement('strong');title.textContent=data[0];var p=document.createElement('p');p.textContent=data[1];item.appendChild(title);item.appendChild(p);section.appendChild(item)});$('libraryContent').appendChild(section)})}
+function closeLibrary(){setClass($('library'),'hidden',true);setClass(document.body,'library-open',false);$('libraryButton').focus()}
+try{
+ $('action').addEventListener('click',function(){if(state.phase==='active'){state=fresh(state.round+1)}else{if(state.selected.buff===null||state.selected.debuff===null)return;state.phase='active'}save();render();window.scrollTo(0,0)});
+ $('libraryButton').addEventListener('click',function(){setClass($('library'),'hidden',false);setClass(document.body,'library-open',true)});
+ $('closeLibrary').addEventListener('click',closeLibrary);
+ $('library').addEventListener('click',function(e){if(e.target===$('library'))closeLibrary()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('library').classList.contains('hidden'))closeLibrary()});
+ buildLibrary();save();render();
+}catch(e){setClass($('startupError'),'hidden',false);if(window.console)console.error(e)}
+</script>
+</body>
+</html>
